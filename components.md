@@ -7,78 +7,74 @@
 Systems used to store data at rest, typically for long timescales.
 
 Used directly by [Data Processing](#data-processing) and [Data Access](#data-access) components, and indirectly by other
-components (e.g. for configuration data).
+components (for example, for configuration data).
 
 #### SAN
 
-Storage Area Network (SAN) - network accessible file storage.
+A self-hosted Storage Area Network (SAN) for file storage.
 
-Used to store a wide range of geospatial and non-geospatial data, typically for long periods, including as an archive. 
-Also used to host application data and configuration where this is file based.
+Used to store geospatial and non-geospatial data, and to host file-based application data and configuration.
 
-Default file storage solution for Unix based components.
+Default on-premise file storage solution.
 
-#### Postgres database
+#### PostgreSQL database
 
-Relational database with geospatial support via PostGIS extension.
+A self-hosted, open source, PostgreSQL relational database cluster with geospatial support via the PostGIS extension.
 
-Used to store a wide range of geospatial and non-geospatial data, typically for long periods, including as an archive. 
-Also used to host application data and configuration where this is database based.
+Used to store geospatial and non-geospatial data, and to host database-backed application data and configuration.
 
-Default database solution.
+Default on-premise database solution.
 
 - [Product](https://www.postgresql.org)
 
 #### Oracle database
 
-Relational database. Limited to use via data access system such as [GeoServer](#geoserver) or 
-[ArcGIS Server](#arcgis-server).
+A self-hosted, proprietary, Oracle relational database.
 
-Used to store a mainly scientific data (both geospatial and non-geospatial), typically for long periods. Also used to 
-host application data and configuration where this is Oracle based.
+Used to store mainly scientific data (geospatial and non-geospatial).
 
-> [!IMPORTANT]
-> Must not be used within MAGIC. Supported to support other teams (primarily PDC).
+Previous default on-premise database solution. Supported to allow access data from other teams within BAS.
 
 - [Product](https://www.oracle.com/uk/database/)
 
 ### Data processing
 
-Systems used to transform data for other purposes.
+Systems used to transform data for downstream use.
 
-Use [Data Storage](#data-storage) components and/or external data sources to generate output back to data storage.
+Use [Data Storage](#data-storage) components and/or external data sources to produce outputs that are then stored.
 
-Includes internally hosted components and external processing services/platforms. 
+Includes internally hosted components and external processing services or platforms.
 
 #### Data pipelines
 
-Scripts, tools and workflows used to run a pre-defined set of tasks automatically and regularly to process information 
-on a recurring basis. 
+Automated scripts, tools and workflows that run predefined tasks regularly to process data.
 
-Steps may include data acquisition, standardisation and management (storage, rolling retention, etc.).
+Steps may include data acquisition, standardisation and management (download, rolling retention, etc.). Pipelines run 
+on a schedule and/or are triggered by events.
 
-Pipelines may run on a fixed schedule and/or due to a trigger event.
-
-Typically written in Python or Bash/shell using libraries such as GDAL.
+Typically implemented in Python or shell using open source libraries such as GDAL.
 
 #### Processing scripts
 
-Scripts, tools and workflows used to run ad-hoc tasks, or set of tasks, either once or irregularly.
+Ad-hoc scripts and tools for one-off or irregular processing tasks.
 
-Typically written in Python or Bash/shell using libraries such as GDAL. Tasks vary in complexity and novelty.
+Tasks vary in complexity and run on local, central on-premise or cloud compute depending on their size, complexity and 
+maturity.
 
-May be run from central or local compute. depending on size/complexity/maturity.
+Typically written in Python or shell, as either scripts or notebooks, using open source libraries such as GDAL. 
 
 #### Desktop GIS
 
-Software such as [ArcGIS Pro](https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview), [QGIS](https://qgis.org),
-and more specialist software for creating, processing and analysing data interactively.
+A mix of proprietary and open-source GIS software such as 
+[ArcGIS Pro](https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview), [QGIS](https://qgis.org) and other 
+specialist tools run locally for creating, processing and analysing data.
 
-Used process a range of internal and external data into outputs (including maps, standalone layers and other data).
+Used to produce maps, standalone layers and other data products from internal and external sources.
 
 #### Processing platforms
 
-...
+Cloud or on-premise platforms used for batch, distributed or large-scale processing (for example, a HPC cluster or
+cloud processing services, such as Google Earth Engine).
 
 ### Data access
 
@@ -86,54 +82,47 @@ Systems used to serve data from [Data Storage](#data-storage) components.
 
 #### ArcGIS Server
 
-Proprietary geospatial services server, supporting OGC and ArcGIS specific protocols for accessing and/or updating 
-spatial data.
+A self-hosted, proprietary geospatial server deployed as part of ArcGIS Enterprise. 
 
-Deployed on-premise as part of ArcGIS Enterprise for on-premise data sources only. Uses CPU core based licencing.
-
-Hosted layers can be used in [ArcGIS Online](#arcgis-online) either directly as services, or as managed content items 
-via a collaboration with a federated [ArcGIS Portal](#arcgis-portal).
-
-> [!NOTE]
-> ArcGIS Server is replacing [GeoServer](#geoserver).
+Used to serve on-premise, restricted and unrestricted spatial data for use in [ArcGIS Online](#arcgis-online) or 
+other applications and GIS clients via OGC and ArcGIS-specific protocols.
 
 - [Product](https://enterprise.arcgis.com/en/server/)
 
 #### GeoServer
 
-Open-source geospatial services server, supporting OGC protocols for accessing and/or updating spatial data.
+A self-hosted, open-source geospatial server.
 
-Deployed on-premise for accessing on-premise data sources.
+Used to serve on-premise, unrestricted, spatial data for use in applications and GIS clients via OGC protocols.
 
 > [!IMPORTANT]
-> GeoServer is being replaced by [ArcGIS Server](#arcgis-server) and must not be used for new use cases.
+> In most cases GeoServer is being replaced by [ArcGIS Server](#arcgis-server) or [ArcGIS Online](#arcgis-online).
 
-- [Product](https://enterprise.arcgis.com/en/server/)
+- [Product](https://geoserver.org)
 
 #### Apollo IWS
 
-Proprietary geospatial services server, specialising in serving imagery. Supports OGC and proprietary protocols for 
-accessing spatial data.
+A self-hosted, proprietary geospatial server for serving imagery datasets.
 
-Deployed on-premise for accessing on-premise data sources. Uses CPU core based licencing.
-
-Single instance, operated by MAGIC.
+Used to serve on-premise, unrestricted, imagery data for use in applications and GIS clients via OGC and other 
+proprietary protocols.
 
 - [Product](https://hexagon.com/products/erdas-apollo)
 
 #### Apache HTTP Server
 
-General purpose web server, with optional directory listings and authentication/authorisation.
+A self-hosted, open-source web server.
 
-Used to provide access to some datasets not deposited with the UK Polar Data Centre.
-
-Some instances use basic authentication via a `.htaccess` file, or LDAP.
+Used to provide access to some restricted and unrestricted on-premise spatial data not deposited with the UK Polar Data
+Centre. Access to restricted data is controlled via basic authentication using either a `.htaccess` file or [LDAP](#ldap).
 
 - [Product](https://httpd.apache.org)
 
-#### PDC Ramadda
+#### Ramadda
 
-Software used by the UK Polar Data Centre for accessing datasets. 
+A self-hosted, open-source data access server.
+
+Used by the UK Polar Data Centre for serving unrestricted on-premise spatial and non-spatial datasets.
 
 - [Product](https://github.com/geodesystems/ramadda)
 
@@ -143,46 +132,43 @@ Systems used to find data and services.
 
 #### ArcGIS Portal
 
-Collaboration and management layer for ArcGIS Enterprise via Restful APIs through ArcGIS Pro and a web interface.
+A self-hosted, proprietary content management and administration application deployed as part of ArcGIS Enterprise. 
 
-Deployed on-premise as part of ArcGIS Enterprise for on-premise data sources only. Uses user based licencing.
+Used to manage on-premise, restricted and unrestricted spatial data, either directly uploaded or from a federated
+[ArcGIS Server](#arcgis-server), for use in [ArcGIS Online](#arcgis-online).
 
-Hosted layers can be used in [ArcGIS Online](#arcgis-online) as managed content items via a collaboration with a 
-federated [ArcGIS Server Site](#arcgis-server).
-
-> [!NOTE] 
-> ArcGIS Portal is used as a management layer only. [ArcGIS Online](#arcgis-online) should be used to access content.
+> [!NOTE]
+> Access to ArcGIS Portal is restricted to administrators only. [ArcGIS Online](#arcgis-online) is used to access all
+> content via a collaboration.
 
 - [Product](https://enterprise.arcgis.com/en/portal/)
 
 #### BAS Data Catalogue
 
-A [website](https://data.bas.ac.uk/collections/magic) for discovering data, products, services and other resources 
-produced, managed or held by MAGIC and BAS more widely.
+A cloud hosted, open source and internally developed website for discovering data, products, services and other 
+resources produced, managed or held by BAS - https://data.bas.ac.uk/collections/magic.
 
-Implemented using an internally developed Python static site generator for ISO 19115 metadata records.
+Uses a Python static-site generator for ISO 19115 based metadata records stored in [GitLab](#bas-gitlab), linking to
+[Data Access Systems](#data-access), focused [Data Portals](#data-portals-web-maps-etc) or other external resources.
 
-Uses [GitLab](#bas-gitlab) as a record store and links to [Data access systems](#data-access-systems) and/or more 
-focused [Data portals](#data-portals-web-maps-etc) for specific resources (such as aerial photography) as relevant.
+> [!IMPORTANT]
+> This catalogue is replacing the existing DMS catalogue on the same `data.bas.ac.uk` domain.
 
 - [Product](https://github.com/antarctica/lantern)
 
 #### Data portals, web maps, etc.
 
-A range of websites, applications, interactive maps and other solutions to visualise, discover and/or analyse 
-geospatial data for a particular task, project and/or user community.
+Websites, interactive maps and applications to visualise, discover and analyse geospatial data for specific tasks,
+projects or user communities.
 
-Solutions range in complexity based on need, capacity and priority.
+Interactive maps and simple applications are typically built using [ArcGIS Online](#arcgis-online). More complex 
+solutions use JavaScript frameworks (for example, React and the ArcGIS SDK). Other solutions include pre-configured 
+desktop GIS projects for remote or disconnected environments.
 
-Interactive web maps and simple web applications are typically built using [ArcGIS Online](#arcgis-online). More 
-complex applications are typically built using a JavaScript (React and the ArcGIS SDK). Other solutions include 
-pre-configured desktop GIS projects for use in remote/disconnected environments.
+These solutions use services from [Data access systems](#data-access-systems), external providers and non-geospatial 
+data.
 
-Solutions use services from [Data access systems](#data-access-systems) and external or non-geospatial data.
-
-Some solutions include authentication/authorisation to limit access to restricted information.
-
-Some examples:
+Examples:
 
 - https://www.icelogistics.info
 - https://polarview.aq
@@ -192,51 +178,47 @@ Some examples:
 
 ### Data analysis systems
 
-Systems used perform analysis tasks on data.
+Systems used to perform analysis on data.
 
 #### GIS Clients
 
-Used across MAGIC for various analysis tasks using both BAS and non-BAS data.
+Desktop and specialised GIS clients used for analysis of BAS and external resources. See [Desktop GIS](#desktop-gis).
 
-See [Desktop GIS](#desktop-gis).
+These analysis products may themselves be stored and served as resources themselves.
 
-#### Web maps, data portals,  etc.
+#### Web maps, data portals, etc.
 
-Some applications include analysis functions, such as route planning.
+[Data portals, web maps and applications](#data-portals-web-maps-and-applications) with analysis functions 
+(route planning for example).
 
-See [Data portals, web maps, etc](#web-maps-data-portals-etc).
+### Platforms
 
-## Platforms
+Software used across all or most component categories (i.e. storing, processing, accessing, discovering and analysing 
+geospatial data).
 
-Software used across all/most component categories (i.e. storing, processing, accessing, discovering and analysing data).
+#### ArcGIS Online
 
-### ArcGIS Online
+A proprietary cloud (SaaS) offering of the ArcGIS system (with similar functionality to ArcGIS Enterprise [Server]
+(#arcgis-server) and [Portal](#arcgis-portal)).
 
-A cloud (SAAS) version of the ArcGIS system (including broadly similar functionality to ArcGIS Enterprise 
-([Server][#arcgis-server] and [Portal](#arcgis-portal))).
+Used to serve on-premise, restricted and unrestricted spatial data for use in [ArcGIS Online](#arcgis-online) or 
+other applications and GIS clients via OGC and ArcGIS-specific protocols.
 
-Used to host geospatial content, create web maps and 3D scenes, and using applications in a 
-[BAS Organisation](https://bas.maps.arcgis.com).
+Used to serve spatial data and create web maps, 3D scenes and applications as items within a 
+[BAS organisation](https://bas.maps.arcgis.com).
 
-Supports restricted and unrestricted content, with broad and group based sharing permissions (managed manually). 
+Items may be restricted and unrestricted with optional group-based sharing. 
 
-Some unrestricted content is shared in the ArcGIS Living Atlas of the World. Some of this is part of the ArcGIS 
-Community Maps programme.
+> [!TIP]
+> Some unrestricted content is included in the ArcGIS Living Atlas of the World, and some of this in the Esri
+> Community Maps Program, as part of their default base maps.
 
-- [Product](https://www.arcgis.com/index.html)
+- [Product](https://www.arcgis.com)
 
-### Microsoft 365
+#### Microsoft 365
 
-A cloud (SAAS) business collaboration platform. Performs multiple functions, of which data storage (via 
-SharePoint/OneDrive), and workflow automation (via Power Automate) are most relevant to the SDI.
-
-SharePoint/OneDrive stores primarily restricted business information, some of which may be geospatial. Acts as the 
-backing store for other Microsoft services, including Teams and Office. Supports complex permissions (managed manually 
-and via [Entra ID](#entra-id)).
-
-Power Automate is a low-code process automation tool, where connectors and actions are assembled into 'flows'. These
-can include conditional logic, integration with Microsoft tools and generic HTTP request/responses. Can run based on a
-trigger event or on a schedule.
+A proprietary cloud (SaaS) business collaboration platform. including data storage (SharePoint/OneDrive) and workflow automation 
+(Power Automate).
 
 - [Product](https://support.microsoft.com/en-us/sharepoint)
 
@@ -248,54 +230,52 @@ Systems used to run compute resources and associated services.
 
 #### vSphere
 
-A self hosted virtual machine management platform.
+A self-hosted, proprietary virtual machine management platform.
 
-Used to run Windows and Linux VMs within BAS underpinning other on-premise components (including central workstations,
-GitLab, Postgres, ArcGIS Server, etc.).
+Used to run Windows and Linux VMs underpinning on-premise components (for example, workstations, GitLab, PostgreSQL
+and ArcGIS Server).
 
 - [Product](https://www.vmware.com/products/cloud-infrastructure/vsphere)
 
 #### AWS
 
-A general purpose, public, cloud platform (PAAS).
+A general-purpose public cloud platform (IaaS/PaaS/SaaS).
 
-Used primarily for static web hosting using AWS S3, CloudFront, Route53 and ACM (for automatic HTTPS certificates).
+Used primarily for static web hosting (S3, CloudFront, Route53, ACM).
 
 - [Product](https://aws.amazon.com)
 
 #### Azure
 
-A general purpose, public, cloud platform (PAAS).
+A general-purpose public cloud platform (IaaS/PaaS/SaaS).
 
-Used primarily for identity management via [Entra](#entra), and for prototyping integrations with Microsoft 365. 
+Used primarily for identity management via [Entra](#entra) and for prototyping integrations within Microsoft 365.
 
 - [Product](https://azure.microsoft.com/en-gb)
 
 ### Identity providers
 
-Systems used to authenticate and/or authorise users and other systems to access resources. 
+Systems used to authenticate and authorise users and applications.
 
 #### Entra ID
 
-A cloud (SAAS) identity provider (IdP) within [Azure](#azure), enabling Single Sign On (SSO).
+A proprietary cloud (SaaS) identity provider (IdP) within [Azure](#azure).
 
-Contains users and other principles (such as applications registrations), organised into groups, with support for
-OAuth and other identity specific protocols.
+Contains users and other principals (for example, application registrations), organised into groups, with support for
+OAuth/SAML protocols and other identity related features.
 
-Used to control which users and applications can access other applications, and the information or functions within
-these (for example, whether a user is a member of MAGIC and should have administrative permissions).
-
-Includes first party (Microsoft) applications within [Azure](#azure) and [Microsoft 365](#microsoft-365) and third 
-party applications developed internally.
+Used to control which users and applications can access which resources, and permissions within them. Resources include 
+Microsoft services, internally developed applications and other components such as [GitLab](#gitlab).
 
 - [Product](https://www.microsoft.com/en-gb/security/business/identity-access/microsoft-entra-id)
 
 #### LDAP
 
-A self-hosted (Lightweight Directory Access Protocol) directory, containing users/principles organised into groups.
+A self-hosted, open-source, Lightweight Directory Access Protocol (LDAP) directory.
 
-Used for authenticating and authorising users to on-premise applications and other infrastructure 
-(such as [Postgres](#postgres-database)).
+Contains users and principals organised into groups. 
+
+Used to authenticate and authorise users in some components such as [PostgreSQL](#postgresql-database).
 
 - [Product](https://ldap.com)
 
@@ -305,29 +285,22 @@ Systems used to provision infrastructure, build/package/deploy applications and 
 
 #### GitLab (CD)
 
-Continuous integration (CI) and deployment (CD) tool built into [GitLab](#gitlab).
+A self-hosted, open-core, Continuous Integration and Deployment (CI/CD) platform within [GitLab](#gitlab).
 
-Used to test, build and/or deploy most MAGIC applications, typically automatically based on tagged releases.
+Used to build, lint, scan, test and deploy most internally developed applications using pipelines.
 
-Uses YAML based configuration to run jobs run within Docker containers, organised into stages within a pipeline.
-
-Pipelines typically build application packages and publish to language specific registries (PyPi, NPM, etc.) or to an
-internal package registry hosted within GitLab.
-
-Some pipelines then trigger deployments via [Ansible](#ansible) and/or access secrets from [1Password](#1password).
+Pipelines run container based jobs, which trigger deployments via [Ansible](#ansible). Packages are published
+within GitLab, or to public registries (e.g. PyPI, NPM).
 
 - [Product](https://docs.gitlab.com/topics/build_your_application/)
 
 #### Ansible
 
-Python based Infrastructure and application provisioning tool.
+A self-hosted, open-source, Python provisioning and configuration tool.
 
-Used via a centralised infrastructure project shared with other projects to deploy MAGIC applications.
+Used to deploy internally developed applications and some other components such as [GitLab](#gitlab) using playbooks.
 
-Uses YAML based configuration to run tasks, organised into playbooks and roles, against a set of servers.
-
-Tasks can include conditional logic and are intended to be idempotent for repeatable deployments. Tasks can read 
-secret values from [1Password](#1password).
+Playbooks run idempotent tasks against servers, which may include reading secrets from [1Password](#1password).
 
 - [Product](https://docs.ansible.com)
 
@@ -337,30 +310,27 @@ Systems used to detect issues with applications or collect metrics on their oper
 
 #### Sentry
 
-A cloud (SAAS) application error and performance monitoring tool.
+An open-source cloud (SaaS) error and performance monitoring tool.
 
-Used for error monitoring, performance analysis, uptime and scheduled task checks, and log aggregation.
-
-In the process of being used across MAGIC applications for consistent error tracking and monitoring.
+Used for error monitoring, performance analysis, log aggregation, uptime monitoring and scheduled task checks of
+internally developed applications and other components such as [GitLab](#gitlab).
 
 - [Product](https://sentry.io/)
 
 #### Nagios
 
-A self-hosted infrastructure monitoring tool.
+A self-hosted, open-source, infrastructure monitoring tool.
 
-Used to monitor URL endpoints, HTTPS certificate expiry and when log files were last updated. 
-
-Traditional monitoring tool used within BAS. Partially overlaps with Sentry (for URL and cron monitors) but use 
-different and useful implementations (e.g. alerting behaviour).
+Used to monitor URL endpoints, HTTPS certificate expiry and log file changes. Overlaps with Sentry in some respects
+but has useful alerting behaviours.
 
 - [Product](https://www.nagios.org)
 
 #### Plausible
 
-A cloud (SAAS) privacy focused website analytics tool.
+An open-source cloud (SaaS) website analytics tool.
 
-In the process of being used across MAGIC websites and web applications for consistent and comparable metrics.
+Used as a privacy respecting alternative to Google Analytics in internally developed applications.
 
 - [Product](https://plausible.io/)
 
@@ -370,22 +340,24 @@ Systems used to support and manage software development generally.
 
 #### GitLab
 
-A self-hosted software development platform for (internal) code discovery, source control and project management.
+A self-hosted, open-core, platform for developing internal applications and managing non-software projects.
 
-Primary knowledge management system within MAGIC. Used to manage both software and non-software projects (via issues).
+Used for source code management, CI/CD, package and container registries, releases, issues and wiki's.
 
-For software projects, used for source control, packages and containers, CI/CD, issues, releases and other tasks.
+Default knowledge management tool, including for non-software projects (via issues and wiki's).
+
+Restricted to BAS staff and a limited number of external collaborators.
 
 - [Product](https://about.gitlab.com)
 
-#### BAS GitHub
+#### GitHub
 
-A cloud (SAAS) software development platform for code discovery, source control and project management.
+A proprietary cloud (SaaS) platform for releasing open-source internally developed applications publicly.
 
-Used to host open source projects and information in a [BAS Organisation](https://github.com/antarctica).
+Used to mirror projects from GitLab to GitHub within [BAS organisation](https://github.com/antarctica).
 
 > [!NOTE]
-> Most projects use automatic mirroring from GitLab to GitHub. Unfortunately this does not include access to issues.
+> Unfortunately this mirroring does not include issues.
 
 - [Product](https://github.com)
 
@@ -395,18 +367,20 @@ Systems used to manage application endpoints and access.
 
 #### HAProxy
 
-General purpose load balancer and proxy software.
+A self-hosted, open-core, load balancer and proxy.
 
-Typically used as a reverse proxy to decouple user-facing endpoints to applications and services from the underlying 
-infrastructure that provide them.
+Used as a reverse proxy to decouple user-facing endpoints from the underlying infrastructure that provides them.
+
+For example, a request for a service at `example.data.bas.ac.uk` may be routed to one or more internal backend services. 
 
 - [Product](https://www.haproxy.org)
 
 #### Cloudflare
 
-A networking and application security focused public cloud platform (PAAS).
+A networking and application security focused cloud platform (IaaS/PaaS/SaaS).
 
-Used for detecting bot traffic (via [Turnstile](https://developers.cloudflare.com/turnstile/)) within some applications.
+Used for bot detection for some public facing applications using 
+[Turnstile](https://developers.cloudflare.com/turnstile/).
 
 - [Product](https://www.cloudflare.com/en-gb/)
 
@@ -416,11 +390,11 @@ Systems used for managing passwords and other secrets.
 
 #### 1Password
 
-Passwords and secrets manager.
+A proprietary cloud (SaaS) passwords and secrets management tool.
 
-Used for personal and shared logins, database/server/API credentials, documents and other information.
+Used for personal and team-wide shared credentials, server/API keys, documents and other secrets.
 
-Includes developer features such as a CLI, SSH agent integration, `.env` file templating and service accounts for
-continuous deployment.
+Includes developer features such as a CLI, SSH agent integration, `.env` templating and service accounts for 
+automated deployments.
 
 - [Product](https://1password.com)
